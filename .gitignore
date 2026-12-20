@@ -31,6 +31,7 @@ desktop.ini
 
 # Conversation exports
 *.txt
+*.key
 
 # Generated at deploy time from BACKEND_URL secret — never commit
 frontend/config.js
