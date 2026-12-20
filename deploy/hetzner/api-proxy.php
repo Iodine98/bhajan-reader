@@ -91,6 +91,14 @@ $requestHeaders = [
     // real (Hetzner) origin, which the gateway wouldn't recognize.
     'Origin: ' . $gatewayOrigin,
 ];
+// Optional Cloudflare Access service token: needed when GATEWAY_URL is the
+// tunnel hostname, unused with the Tailscale Funnel URL.
+$accessId = (string) ($env['CF_ACCESS_CLIENT_ID'] ?? '');
+$accessSecret = (string) ($env['CF_ACCESS_CLIENT_SECRET'] ?? '');
+if ($accessId !== '' && $accessSecret !== '') {
+    $requestHeaders[] = 'CF-Access-Client-Id: ' . $accessId;
+    $requestHeaders[] = 'CF-Access-Client-Secret: ' . $accessSecret;
+}
 $contentType = $_SERVER['CONTENT_TYPE'] ?? null;
 if ($contentType) {
     $requestHeaders[] = 'Content-Type: ' . $contentType;
